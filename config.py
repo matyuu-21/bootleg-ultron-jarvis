@@ -7,14 +7,14 @@ window_height = 720
 minimum_width = 850
 minimum_height = 550
 
-theme_background = "#080d18"
-theme_panel = "#101a2b"
-theme_secondary = "#17243a"
+theme_background = "#09090d"
+theme_panel = "#100d12"
+theme_secondary = "#171116"
 
-theme_accent = "#36a9ff"
-theme_accent_hover = "#64bdff"
+theme_accent = "#f04452"
+theme_accent_hover = "#ff4655"
 
-theme_text = "#e5f3ff"
-theme_muted = "#8295ad"
+theme_text = "#e8e1e4"
+theme_muted = "#a99aa0"
 
 default_status = "SYSTEM ONLINE"
