@@ -13,12 +13,38 @@ from PySide6.QtWidgets import (
     QFrame
 )
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QThread,  Signal
+from core.assistant import Assistant
+
+class ResponseWorker(QThread):
+    response_ready = Signal(str)
+    
+    def __init__(self, assistant, message):
+        super().__init__()
+        
+        self.assistant = assistant
+        self.message = message
+    
+    def run(self):
+        try:
+            response = self.assistant.process_message(
+                self.message
+            )
+            
+            self.response_ready.emit(self.response)
+        
+        except Exception as error:
+            self.response_ready.emit(
+                f"An error has occured: {error}"
+            )
 
 
 class UltronWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        
+        self.assistant = Assistant()
+        self.response_worker = None
 
         self.setWindowTitle(config.app_name)
         self.resize(config.window_width, config.window_height)
