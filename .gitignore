@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Enviroment
+.venv/
+venv/
+
+# Enviroment Variables
+.env
+
+# IDE
+.vscode/
+
+#Generated Data
+data/*.db
+data/*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Temporary Files
+temp/
