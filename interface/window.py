@@ -143,13 +143,41 @@ class UltronWindow(QMainWindow):
         if not message:
             return
 
+        if self.response_worker and self.response_worker.isRunning():
+            return
+
         self.chat_display.append(f"\nYOU: {message}")
-        self.chat_display.append(
-            "\nULTRON: Message received. AI connection pending."
-        )
 
         self.message_input.clear()
+        self.message_input.setEnabled(False)
 
+        self.status_label.setText("PROCESSING...")
+
+        self.response_worker = ResponseWorker(
+            self.assistant,
+            message
+        )
+
+        self.response_worker.response_ready.connect(
+            self.display_response   
+        )
+
+        self.response_worker.start()
+
+    def display_response(self, response):
+        self.chat_display.append(f"\nULTRON: {response}")
+
+        self.message_input.setEnabled(True)
+        self.message_input.setFocus()
+
+        self.status_label.setText("SYSTEM ONLINE")
+
+    def closeEvent(self, event):
+        if self.response_worker and self.response_worker.isRunning():
+            self.response_worker.wait()
+
+        event.accept()
+    
     def apply_theme(self):
         self.setStyleSheet("""
             QMainWindow {

@@ -18,7 +18,7 @@ class Assistant:
             self.conversation.get_messages()
         )
         
-        self.converstaion.add_assistant_message(response)
+        self.conversation.add_assistant_message(response)
         
         return response
 
