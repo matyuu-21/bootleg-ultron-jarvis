@@ -31,7 +31,7 @@ class ResponseWorker(QThread):
                 self.message
             )
             
-            self.response_ready.emit(self.response)
+            self.response_ready.emit(response)
         
         except Exception as error:
             self.response_ready.emit(
