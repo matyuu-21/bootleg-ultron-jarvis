@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from PySide6.QtCore import Qt, QThread,  Signal
+from PySide6.QtWidgets import QMessageBox
 from core.assistant import Assistant
 
 class ResponseWorker(QThread):
@@ -64,20 +65,23 @@ class UltronWindow(QMainWindow):
         main_layout.setContentsMargins(25, 20, 25, 20)
         main_layout.setSpacing(18)
 
-        # Header
-        header = QHBoxLayout()
-
-        title = QLabel("ULTRON")
-        title.setObjectName("title")
-
-        self.status_label = QLabel("SYSTEM ONLINE")
-        self.status_label.setObjectName("status")
-
-        header.addWidget(title)
-        header.addStretch()
-        header.addWidget(self.status_label)
-
-        main_layout.addLayout(header)
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+        
+        conversation_header = QHBoxLayout()
+        
+        chat_title = QLabel("CONVERSATION")
+        conversation_header.addWidget(chat_title)
+        
+        conversation_header.addStretch()
+        
+        self.clear_button = QPushButton("CLEAR HISTORY")
+        self.clear_button.setObjectName("clear_button")
+        self.clear_button.clicked.connect(self.clear_conversation)
+        
+        conversation_header.addWidget(self.clear_button)
+        
+        main_layout.addLayout(conversation_header)
 
         # Assistant panel
         assistant_panel = QFrame()
@@ -269,3 +273,51 @@ class UltronWindow(QMainWindow):
                 background-color: #751c2a;
             }
         """)
+
+    def load_conversation_history(self):
+        messages = self.assistant.conversation.get_messages()
+        
+        self.chat_display.clear()
+        
+        if not messages:
+            self.chat_display.setPlainText(
+                "ULTRON: SYSTEM ONLINE. How may I assist you?"
+            )
+            return
+        
+        self.chat_display.append(
+            "ULTRON: Previous Conversation Restored."
+        )
+        
+        for message in messages:
+            if message["role"] == "user":
+                speaker = "YOU"
+            else:
+                speaker = "ULTRON"
+            
+            self.chat_display.append(
+                f"{speaker}: {message['content']}"
+            )
+    
+    def clear_conversation(self):
+        if self.worker and self.worker.isRunning():
+            return
+        
+        answer = QMessageBox.question(
+            self,
+            "Clear Conversation"
+            "Are you sure you want to delete all conversation history?",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+        
+        if answer != QMessageBox.Yes:
+            return
+        
+        self.assistant.clear_conversation()
+        
+        self.chat_display.clear()
+        self.chat_display.setPlainText(
+            "ULTRON: History Cleared"
+        )
+        
