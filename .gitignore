@@ -22,3 +22,7 @@ logs/
 
 # Temporary Files
 temp/
+
+.env
+.env.*
+!.env.example
