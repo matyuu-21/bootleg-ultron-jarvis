@@ -20,7 +20,7 @@ class Memory:
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     role TEXT NOT NULL,
                     content TEXT NOT NULL,
-                    created_at TIMESTAMP DEFAULT CURENT_TIMESTAMP
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             """)
 
@@ -71,7 +71,7 @@ class Memory:
 
         try:
             connection.execute("DELETE FROM messages")
-            connection.comit()
+            connection.commit()
 
         finally:
             connection.close()

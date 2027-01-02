@@ -9,7 +9,7 @@ class ConversationManager:
             "content": content
         })
 
-        self.messages = self.messages[-self.max_messages]
+        self.messages = self.messages[-self.max_messages:]
 
     def add_user_message(self, content):
         self.add_message("user", content)

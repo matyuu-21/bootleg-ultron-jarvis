@@ -24,7 +24,7 @@ class Assistant:
         self.memory.save_message("user", message)
 
         response = self.ai_brain.generate_response(
-            self.conversation.get_message()
+            self.conversation.get_messages()
         )
 
         self.conversation.add_assistant_message(response)

@@ -45,14 +45,14 @@ class UltronWindow(QMainWindow):
 
         self.setWindowTitle(config.app_name)
 
-        self.reize(
+        self.resize(
             config.window_width,
             config.window_height
         )
 
         self.setMinimumSize(
-            config.mininum_width,
-            config.minimum_height1
+            config.minimum_width,
+            config.minimum_height
         )
 
         self.setup_ui()
@@ -73,7 +73,7 @@ class UltronWindow(QMainWindow):
         chat_title.setObjectName("section_title")
 
         conversation_header.addWidget(chat_title)
-        conversation_header.addSTretch()
+        conversation_header.addStretch()
 
         self.status_label = QLabel(config.default_status)
         self.status_label.setObjectName("status")
@@ -94,11 +94,11 @@ class UltronWindow(QMainWindow):
         assistant_panel.setObjectName("assistant_panel")
 
         assistant_layout = QVBoxLayout(assistant_panel)
-        assistant_layout.setContentsMargin(20, 25, 20, 25)
+        assistant_layout.setContentsMargins(20, 25, 20, 25)
 
         assistant_name = QLabel("ULTRON")
         assistant_name.setObjectName("assistant_name")
-        self.assistant_name.setAlignment(
+        assistant_name.setAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
 
@@ -169,7 +169,7 @@ class UltronWindow(QMainWindow):
         )
 
         self.response_worker.response_ready.connect(
-            self.dispaly_response   
+            self.display_response   
         )
 
         self.response_worker.start()
@@ -177,7 +177,7 @@ class UltronWindow(QMainWindow):
     def display_response(self, response):
         self.chat_display.append(f"\nULTRON: {response}")
 
-        self.messsage_input.setEnabled(True)
+        self.message_input.setEnabled(True)
         self.send_button.setEnabled(True)
         self.clear_button.setEnabled(True)
 
@@ -191,7 +191,7 @@ class UltronWindow(QMainWindow):
         self.chat_display.clear()
 
         if not messages:
-            self.chat_dosplay.setPlainText(
+            self.chat_display.setPlainText(
                 "ULTRON: Systems Initialized. \n"
                 "ULTRON: Awaiting Instructions"
             )
@@ -291,7 +291,7 @@ class UltronWindow(QMainWindow):
             QLabel#section_title {
                 color: THEME_ACCENT;
                 font-size: 12px;
-                font- weight: bold;
+                font-weight: bold;
             }
 
             QTextEdit {
@@ -307,7 +307,7 @@ class UltronWindow(QMainWindow):
                 border: 1px solid THEME_SECONDARY;
                 border-radius: 10px;
                 padding: 12px;
-                selection-background-color; THEME_ACCENT;
+                selection-background-color: THEME_ACCENT;
             }
 
             QLineEdit {
