@@ -221,7 +221,7 @@ class UltronWindow(QMainWindow):
         answer = QMessageBox.question(
             self,
             "Clear Conversation",
-            "Are you sure you?",
+            "Are you sure?",
             QMessageBox.StandardButton.Yes
             | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
@@ -240,7 +240,7 @@ class UltronWindow(QMainWindow):
     def closeEvent(self, event):
         if (
             self.response_worker
-            and self.response_worker.wait()
+            and self.response_worker.isRunning()
         ):
             self.response_worker.wait()
 
@@ -316,5 +316,39 @@ class UltronWindow(QMainWindow):
                 border-radius: 8px;
                 padding: 12px;
                 color: THEME_TEXT;
+                selection-background-color: THEME_ACCENT;
+            }
+
+            QLineEdit {
+                background-color: THEME_ACCENT;
+                color: THEME_TEXT;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 18px;
+                font-weight: bold;
+            }
+
+            QPushButton:hover {
+                background-color: THEME_ACCENT_HOVER;
+            }
+
+            QPushButton:disabled {
+                background-color: THEME_SECONDARY;
+                color: THEME_MUTED;
             }
         """
+
+        theme_values = {
+            "THEME_BACKGROUND": config.theme_background,
+            "THEME_PANEL": config.theme_panel,
+            "THEME_SECONDARY": config.theme_secondary,
+            "THEME_ACCENT": config.theme_accent,
+            "THEME_ACCENT_HOVER": config.theme_accent_hover,
+            "THEME_TEXT": config.theme_text,
+            "THEME_MUTED": config.theme_muted
+        }
+
+        for name, value in theme_values.items():
+            stylesheet = stylesheet.replace(name, value)
+
+        self.setStyleSheet(self.styleSheet)

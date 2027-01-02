@@ -3,12 +3,9 @@ class AIBrain:
         self.provider = None
         self.model = None
         self.api_key = None
-    
-    def generate_response(self, messages):
+
+    def generated_response(self, messages):
         if not self.api_key:
-            return (
-                "Conversatiom working, AI provider is not yet connected"
-                "Currently in Development"
-            )
-        
-        return "Ai is not yet intergrated"
+            return "Conversation working, AI provider not connected"
+
+        return "AI currently in development"
